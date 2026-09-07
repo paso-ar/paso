@@ -474,11 +474,9 @@
     return h === 'accesorios.html' || h === 'accesorios' || h === '/accesorios' || h === '/accesorios.html';
   }
 
-  document.addEventListener('click', e => {
-    const link = e.target.closest('a');
-    if (isAccLink(link)) { e.preventDefault(); openPanel(); }
-  }, true); // capture phase — fires before any child handler
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildPanel);
   else buildPanel();
+
+  // Exponer globalmente para onclick inline
+  window.openAccPanel = openPanel;
 })();
