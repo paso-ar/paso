@@ -83,44 +83,78 @@
 
     /* ── HERO ── */
     #hero {
-      display: grid;
-      grid-template-columns: 2fr 3fr;
-      align-items: center;
-      gap: 4vw;
-      max-width: 168rem;
-      margin: auto;
-      padding: 11rem 4vw 0;
+      position: relative;
+      height: 100svh; min-height: 560px;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      overflow: visible;
+      background: var(--bg);
     }
-    .hero-content { padding-left: 3vw; }
+    .hero-bg {
+      position: absolute; inset: 0;
+      clip-path: inset(0% 0% 0% 0% round 0px);
+      will-change: clip-path;
+    }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(42,38,35,0.15) 0%,
+        rgba(42,38,35,0.05) 40%,
+        rgba(42,38,35,0.55) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: 2rem;
+      padding: 0 2.4rem;
+      opacity: 0; transform: translateY(2.4rem);
+      transition: opacity 0.9s 0.15s var(--ease), transform 0.9s 0.15s var(--ease);
+    }
+    .hero-content.in { opacity: 1; transform: translateY(0); }
+    .hero-eyebrow {
+      font-size: 1.2rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(239,233,220,0.65);
+    }
     .hero-h1 {
-      font: 500 clamp(4.4rem, 5.6vw, 9.4rem)/1 var(--font-d);
-      letter-spacing: -0.035em;
+      font-family: var(--font-d); font-weight: 500;
+      font-size: clamp(4.8rem, 8.5vw, 11rem);
+      line-height: 1.0; letter-spacing: -0.025em;
+      color: #f9f8f6; text-wrap: balance;
     }
-    .hero-h1 em { white-space: nowrap; font-family: Georgia, serif; font-weight: 400; }
-    .hero-sub {
-      max-width: 34ch;
-      margin: 2.4rem 0;
-      font-size: clamp(1.6rem, 1.3vw, 2rem);
-      line-height: 1.5;
-      text-wrap: balance;
+    .hero-h1 em { font-style: italic; font-family: Georgia, serif; font-weight: 400; }
+    .hero-sub { font-size: 1.6rem; color: rgba(239,233,220,0.75); font-weight: 300; }
+    /* ticker */
+    .hero-ticker { position: relative; height: 3rem; width: 36rem; overflow: hidden; }
+    .ticker-item {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+      font-size: 1.4rem; color: rgba(239,233,220,0.65);
+      opacity: 0; transform: translateY(100%);
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
     }
+    .ticker-item.visible { opacity: 1; transform: translateY(0); }
+    .ticker-item.out     { opacity: 0; transform: translateY(-100%); }
+    .ticker-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: rgba(239,233,220,0.45); }
+    /* hero bottom cta */
+    .hero-bottom {
+      position: relative; z-index: 10;
+      display: flex; justify-content: center;
+      margin-top: -6.2rem;
+      opacity: 0; transition: opacity 0.6s 0.8s var(--ease);
+    }
+    .hero-bottom.in { opacity: 1; }
     .hero-cta-btn {
-      display: inline-block;
-      padding: 1.4rem 2.6rem;
-      border-radius: 10rem;
-      background: var(--text);
-      color: var(--bg);
-      font-size: 1.5rem;
-      font-weight: 500;
+      display: inline-flex; align-items: center;
+      padding: 1.2rem 2.6rem;
+      background: var(--bg); color: var(--text);
+      font-size: 1.3rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      border-radius: 10rem; white-space: nowrap;
+      transition: background 0.25s, color 0.25s;
     }
-    .hero-cta-btn:hover { background: #45533e; }
-    .hero-photo { width: 100%; height: auto; border-radius: 2rem; }
-    @media (max-width: 760px) {
-      #hero { grid-template-columns: 1fr; gap: 3.2rem; padding: 10rem 5vw 0; }
-      .hero-content { padding: 0; text-align: center; }
-      .hero-h1 { font-size: clamp(3.2rem, 8.6vw, 5.6rem); }
-      .hero-sub { margin: 1.6rem auto 2rem; }
-    }
+    .hero-cta-btn:hover { background: var(--text); color: var(--bg); }
 
     /* ── INTRO ── */
     #intro {
@@ -882,14 +916,26 @@
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-content">
-      <h1 class="hero-h1">Hecho para moverse <em>con vos.</em></h1>
-      <p class="hero-sub">Un soporte con ruedas para llevar la tele de un ambiente a otro.</p>
-      <a href="producto.html" class="hero-cta-btn">Conocé PASO 01</a>
+    <div class="hero-bg">
+      <img src="assets/images/heroazul.webp" alt="paso · 01" fetchpriority="high" decoding="async">
     </div>
-    <img class="hero-photo" src="assets/images/cocina-verde.png" width="1448" height="1086"
-         alt="Televisor sobre el soporte con ruedas PASO 01 en una cocina verde" fetchpriority="high">
-  </section>
+    <div class="hero-overlay"></div>
+    <div class="hero-content" id="hero-content">
+
+      <h1 class="hero-h1">Hecho para moverse<br><em>con vos.</em></h1>
+      <p class="hero-sub">Un soporte de TV con ruedas, fabricado en acero.</p>
+      <div class="hero-ticker" aria-live="polite">
+        <div class="ticker-item visible">Disponible en 4 colores</div>
+        <div class="ticker-item">Fabricado en Argentina</div>
+        <div class="ticker-item">Compatible con TVs de 42″ a 65″</div>
+        <div class="ticker-item">Fácil de ensamblar</div>
+      </div>
+    </div>
+    </section>
+
+  <div class="hero-bottom" id="hero-bottom">
+    <a href="shop.html" class="hero-cta-btn">Descubrí paso · 01</a>
+  </div>
 
   <!-- INTRO -->
   <section id="intro">
@@ -1052,6 +1098,64 @@
   });
   nav.addEventListener('mouseleave', () => { hl.style.opacity = '0'; });
 })();
+
+/* ── HERO SCROLL COMPRESSION ── */
+(function(){
+  const heroBg      = document.querySelector('.hero-bg');
+  const heroOverlay = document.querySelector('.hero-overlay');
+  if (!heroBg) return;
+  const hero = document.getElementById('hero');
+
+  function easeOut(t) { return 1 - Math.pow(1 - t, 2); }
+
+  function update() {
+    /* comprime en los primeros 60% del hero height para que se note rápido */
+    const raw  = Math.min(1, window.scrollY / (hero.offsetHeight * 0.6));
+    const prog = easeOut(raw);
+    const side   = prog * 7;          /* hasta 7% de cada lado */
+    const top    = prog * 1.5;        /* pequeña compresión arriba también */
+    const radius = prog * 56;         /* hasta 56px de radio */
+    const clip   = `inset(${top}% ${side}% 0% ${side}% round ${radius}px)`;
+    heroBg.style.clipPath      = clip;
+    if (heroOverlay) heroOverlay.style.clipPath = clip;
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+/* ── HERO REVEAL ── */
+(function(){
+  // Double rAF ensures initial opacity:0 paint happens before we add 'in'
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.getElementById('hero-content').classList.add('in');
+    document.getElementById('hero-bottom').classList.add('in');
+  }));
+})();
+
+/* ── HERO TICKER ── */
+(function(){
+  const items = Array.from(document.querySelectorAll('.ticker-item'));
+  let cur = 0;
+  setInterval(() => {
+    items[cur].classList.remove('visible');
+    items[cur].classList.add('out');
+    const old = cur;
+    setTimeout(() => items[old].classList.remove('out'), 500);
+    cur = (cur + 1) % items.length;
+    // Reset the incoming item position without transition, then slide in
+    items[cur].style.transition = 'none';
+    items[cur].style.transform  = 'translateY(100%)';
+    items[cur].style.opacity    = '0';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      items[cur].style.transition = '';
+      items[cur].style.transform  = '';
+      items[cur].style.opacity    = '';
+      items[cur].classList.add('visible');
+    }));
+  }, 2800);
+})();
+
 
 /* ── FEATURE PANELS ── */
 (function(){
